@@ -1,6 +1,6 @@
 # Linxira Config Hub
 
-Configuration and diagnostics tools for Linxira OS.
+Configuration and diagnostics tools for Linxira.
 
 The current supported surface is `cli/linxira-config` for administrator-facing
 source, runtime, SSH, network and controlled configuration management. General
@@ -208,7 +208,7 @@ MIT. See `LICENSE`.
 
 ## 简体中文
 
-Linxira OS 的配置与诊断工具。
+Linxira 的配置与诊断工具。
 
 当前受支持的界面是 `cli/linxira-config`，面向管理员提供来源、运行时、SSH、网络与受控配置管理。通用软件管理由 Shelly 负责，策展应用安装由 Quick System Software Setup 及其 `linxira-components` 事务后端负责。Config Hub 不包含软件中心实现，也不暴露软件安装命令。其镜像命令覆盖 Arch、npm、PyPI、AUR、Go modules 以及显式启用的 Flatpak 远端。
 
