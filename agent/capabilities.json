@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "tool": "linxira-config",
-  "version": "2.6.7",
+  "version": "2.7.0",
   "skill": "/usr/share/linxira/agent/skills/linxira-config/SKILL.md",
-  "notes": "Read-only commands are safe to run directly. Mutating commands require an explicit user decision; never capture or store the sudo password. Prefer --json where available.",
+  "notes": "Read-only commands are safe to run directly. Mutating commands require an explicit user decision; user-scoped tools have privilege=user, host root/polkit commands have privilege=root/polkit; never capture or store administrator passwords. Prefer JSON output where available. Android root/companion mutations remain user-triggered and fixed-operation only.",
   "commands": [
     {
       "id": "status",
@@ -305,6 +305,347 @@
       "privilege": "none",
       "mutating": false,
       "output": "text"
+    },
+    {
+      "id": "crash.status",
+      "summary": "Show crash-watch workspace, timeout, lane and event counts (ensures the debug workspace; use agent.workspaces for side-effect-free detection).",
+      "argv": [
+        "linxira-crash",
+        "status"
+      ],
+      "privilege": "none",
+      "mutating": false,
+      "output": "text",
+      "requires": [
+        "linxira-crash-watch"
+      ]
+    },
+    {
+      "id": "crash.ensure",
+      "summary": "Ensure the debug workspace exists and print its path.",
+      "argv": [
+        "linxira-crash",
+        "ensure"
+      ],
+      "privilege": "user",
+      "mutating": true,
+      "output": "text",
+      "requires": [
+        "linxira-crash-watch"
+      ]
+    },
+    {
+      "id": "crash.open",
+      "summary": "User-triggered interactive zetacode session in the debug workspace (spends tokens; ensures workspace).",
+      "argv": [
+        "linxira-crash",
+        "open"
+      ],
+      "privilege": "user",
+      "mutating": true,
+      "output": "text",
+      "requires": [
+        "linxira-crash-watch"
+      ]
+    },
+    {
+      "id": "crash.investigate",
+      "summary": "User-triggered interactive zetacode investigation of one crash event (append event id; spends tokens).",
+      "argv": [
+        "linxira-crash",
+        "investigate"
+      ],
+      "arguments": [
+        "event_id"
+      ],
+      "privilege": "user",
+      "mutating": true,
+      "output": "text",
+      "requires": [
+        "linxira-crash-watch"
+      ]
+    },
+    {
+      "id": "android.contract",
+      "summary": "Report host Android/Waydroid capabilities as JSON.",
+      "argv": [
+        "linxira-android",
+        "capabilities"
+      ],
+      "privilege": "none",
+      "mutating": false,
+      "output": "json",
+      "requires": [
+        "linxira-gaming-manager"
+      ]
+    },
+    {
+      "id": "android.status",
+      "summary": "Report host, Waydroid, Android, root and companion status as JSON.",
+      "argv": [
+        "linxira-android",
+        "status"
+      ],
+      "privilege": "none",
+      "mutating": false,
+      "output": "json",
+      "requires": [
+        "linxira-gaming-manager"
+      ]
+    },
+    {
+      "id": "android.ui",
+      "summary": "Dump the visible Android UI hierarchy as JSON (companion preferred, uiautomator fallback).",
+      "argv": [
+        "linxira-android",
+        "ui"
+      ],
+      "privilege": "none",
+      "mutating": false,
+      "output": "json",
+      "requires": [
+        "linxira-gaming-manager"
+      ]
+    },
+    {
+      "id": "android.current",
+      "summary": "Show the foreground Android package/activity as JSON.",
+      "argv": [
+        "linxira-android",
+        "current"
+      ],
+      "privilege": "none",
+      "mutating": false,
+      "output": "json",
+      "requires": [
+        "linxira-gaming-manager"
+      ]
+    },
+    {
+      "id": "android.notifications",
+      "summary": "Read current Android notifications as JSON.",
+      "argv": [
+        "linxira-android",
+        "notifications"
+      ],
+      "privilege": "none",
+      "mutating": false,
+      "output": "json",
+      "requires": [
+        "linxira-gaming-manager"
+      ]
+    },
+    {
+      "id": "android.accessibility",
+      "summary": "Read Android accessibility settings as JSON.",
+      "argv": [
+        "linxira-android",
+        "accessibility"
+      ],
+      "privilege": "none",
+      "mutating": false,
+      "output": "json",
+      "requires": [
+        "linxira-gaming-manager"
+      ]
+    },
+    {
+      "id": "android.root.status",
+      "summary": "Report Android shell UID, su/Magisk presence and opt-in ADB root state as JSON.",
+      "argv": [
+        "linxira-android",
+        "root"
+      ],
+      "privilege": "none",
+      "mutating": false,
+      "output": "json",
+      "requires": [
+        "linxira-gaming-manager"
+      ]
+    },
+    {
+      "id": "android.root.enable",
+      "summary": "Explicitly opt in to Waydroid ADB root mode for fixed linxira-android operations (reversible).",
+      "argv": [
+        "linxira-android",
+        "root-enable"
+      ],
+      "privilege": "user",
+      "mutating": true,
+      "output": "json",
+      "requires": [
+        "linxira-gaming-manager"
+      ],
+      "requires_confirmation": true
+    },
+    {
+      "id": "android.root.disable",
+      "summary": "Restore the non-root Android ADB shell.",
+      "argv": [
+        "linxira-android",
+        "root-disable"
+      ],
+      "privilege": "user",
+      "mutating": true,
+      "output": "json",
+      "requires": [
+        "linxira-gaming-manager"
+      ],
+      "requires_confirmation": true
+    },
+    {
+      "id": "android.companion.status",
+      "summary": "Show Linxira Companion installation and service state as JSON.",
+      "argv": [
+        "linxira-android",
+        "companion",
+        "status"
+      ],
+      "privilege": "none",
+      "mutating": false,
+      "output": "json",
+      "requires": [
+        "linxira-gaming-manager"
+      ]
+    },
+    {
+      "id": "android.companion.install",
+      "summary": "Install the packaged Linxira Companion APK into Android.",
+      "argv": [
+        "linxira-android",
+        "companion",
+        "install"
+      ],
+      "privilege": "user",
+      "mutating": true,
+      "output": "json",
+      "requires": [
+        "linxira-gaming-manager"
+      ],
+      "requires_confirmation": true
+    },
+    {
+      "id": "android.companion.enable",
+      "summary": "Enable the Linxira Companion accessibility and notification listener services.",
+      "argv": [
+        "linxira-android",
+        "companion",
+        "enable"
+      ],
+      "privilege": "user",
+      "mutating": true,
+      "output": "json",
+      "requires": [
+        "linxira-gaming-manager"
+      ],
+      "requires_confirmation": true
+    },
+    {
+      "id": "android.companion.disable",
+      "summary": "Disable the Linxira Companion services without uninstalling.",
+      "argv": [
+        "linxira-android",
+        "companion",
+        "disable"
+      ],
+      "privilege": "user",
+      "mutating": true,
+      "output": "json",
+      "requires": [
+        "linxira-gaming-manager"
+      ],
+      "requires_confirmation": true
+    },
+    {
+      "id": "android.launch",
+      "summary": "Launch an installed Android package (append package name; fixed launcher intent).",
+      "argv": [
+        "linxira-android",
+        "launch"
+      ],
+      "privilege": "user",
+      "mutating": true,
+      "output": "json",
+      "requires": [
+        "linxira-gaming-manager"
+      ],
+      "arguments": [
+        "package"
+      ],
+      "requires_confirmation": true
+    },
+    {
+      "id": "android.tap",
+      "summary": "Tap Android screen coordinates (append x y).",
+      "argv": [
+        "linxira-android",
+        "tap"
+      ],
+      "privilege": "user",
+      "mutating": true,
+      "output": "json",
+      "requires": [
+        "linxira-gaming-manager"
+      ],
+      "arguments": [
+        "x",
+        "y"
+      ],
+      "requires_confirmation": true
+    },
+    {
+      "id": "android.click_text",
+      "summary": "Click a visible node by text through the companion (append text).",
+      "argv": [
+        "linxira-android",
+        "click-text"
+      ],
+      "privilege": "user",
+      "mutating": true,
+      "output": "json",
+      "requires": [
+        "linxira-gaming-manager"
+      ],
+      "arguments": [
+        "text"
+      ],
+      "requires_confirmation": true
+    },
+    {
+      "id": "android.global",
+      "summary": "Perform an allow-listed global action through the companion (append action).",
+      "argv": [
+        "linxira-android",
+        "global"
+      ],
+      "privilege": "user",
+      "mutating": true,
+      "output": "json",
+      "requires": [
+        "linxira-gaming-manager"
+      ],
+      "arguments": [
+        "action"
+      ],
+      "requires_confirmation": true
+    },
+    {
+      "id": "android.screenshot",
+      "summary": "Save an Android PNG screenshot to a user-approved host path (append path).",
+      "argv": [
+        "linxira-android",
+        "screenshot"
+      ],
+      "privilege": "user",
+      "mutating": true,
+      "output": "json",
+      "requires": [
+        "linxira-gaming-manager"
+      ],
+      "arguments": [
+        "path"
+      ],
+      "requires_confirmation": true
     }
   ],
   "welcomeGroups": [
@@ -335,6 +676,34 @@
     {
       "id": "diagnostics",
       "order": 70
+    }
+  ],
+  "systemSkills": [
+    {
+      "name": "linxira-config",
+      "tool": "linxira-config",
+      "path": "/usr/share/linxira/agent/skills/linxira-config/SKILL.md"
+    },
+    {
+      "name": "linxira-android",
+      "tool": "linxira-android",
+      "path": "/usr/share/linxira/agent/skills/linxira-android/SKILL.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "linxira-config",
+      "binary": "/usr/bin/linxira-config"
+    },
+    {
+      "name": "linxira-crash",
+      "binary": "/usr/bin/linxira-crash",
+      "package": "linxira-crash-watch"
+    },
+    {
+      "name": "linxira-android",
+      "binary": "/usr/bin/linxira-android",
+      "package": "linxira-gaming-manager"
     }
   ]
 }

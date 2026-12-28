@@ -9,7 +9,9 @@ risk_tags: [system, privilege]
 # Linxira config (linxira-config)
 
 `linxira-config` is the single system configuration CLI on Linxira OS. The
-machine-readable capability list is authoritative:
+machine-readable capability list is authoritative and lists stable entries for
+`linxira-config`, `linxira-crash`, and `linxira-android` (each with privilege,
+mutating, output and required-tool metadata):
 
 ```bash
 linxira-config capabilities            # JSON manifest

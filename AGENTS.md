@@ -38,7 +38,7 @@ python -m compileall -q src
 
 ## 版本与发布
 
-- 版本唯一来源是根目录 `VERSION`(当前 2.5.2);`cli/linxira-config` 内嵌的 `VERSION="..."` 必须同步(CI 会拒)。
+- 版本唯一来源是根目录 `VERSION`(当前 2.7.0);`cli/linxira-config` 内嵌的 `VERSION="..."` 必须同步(CI 会拒)。
 - 提交 `VERSION` 变更即触发 `.github/workflows/release.yml` 走全自动发布链。**禁止手工 bump**。
 
 ## 禁区
